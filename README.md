@@ -1,7 +1,13 @@
-#  Capitals Quiz App
+#  Constest Play App
 
 A fun and interactive quiz app built with **React.js** where users can test their knowledge of world capitals.  
 The app features a timer, scoring system, results sharing, and a leaderboard.
+
+---
+
+##  Live Demo
+You can check out the deployed app here:  
+[Constest Play - Live](https://assignment-quiz-contest.vercel.app/)
 
 ---
 
