@@ -11,8 +11,9 @@ export default function Leaderboard({ myScore }) {
             <h2>Leaderboard</h2>
             <ol>
                 {leaderboard.map((p, i) => (
-                    <li key={i} className={p.name === "You" ? "highlight" : ""}>
-                        {p.name} - {p.score}
+                    <li key={i} className={`${p.name === "You" ? "highlight" : ""} leaderboard-user`}>
+                        <span>{i+1} . {p.name}</span>
+                        <span className="score">{p.score}</span>
                     </li>
                 ))}
             </ol>

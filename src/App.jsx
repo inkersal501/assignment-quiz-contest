@@ -8,6 +8,9 @@ import Leaderboard from "./components/Leaderboard";
 import questions from "./data/questions";
 
 import "./App.css";
+import "@fontsource/poppins"; 
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/400-italic.css"; 
 
 function App() {
   const [screen, setScreen] = useState("start");
@@ -32,7 +35,7 @@ function App() {
       {screen === "results" && <Results score={score} total={questions.length} onViewLeaderboard={() => setScreen("leaderboard")} />}
       
       {screen === "leaderboard" && <Leaderboard myScore={score} />}
-      
+
     </div>
   );
 }

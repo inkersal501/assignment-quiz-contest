@@ -15,5 +15,5 @@ export default function Timer({ seconds, onTimeout }) {
         //eslint-disable-next-line
     }, [time]);
 
-    return (<span>Time left : {time}s</span>);
+    return (<span className="timer">Time left : {time}s</span>);
 }
