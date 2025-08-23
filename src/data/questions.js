@@ -16,7 +16,7 @@ const questions = [
     id: 3,
     contest: "Capitals Quiz",
     type: "short",
-    text: "Enter the capital of India:",
+    text: "What is the capital of India?",
     correct: "New Delhi"
   },
   {
@@ -29,7 +29,7 @@ const questions = [
   {
     id: 5,
     type: "short",
-    text: "Enter the capital of Germany:",
+    text: "What is the capital of Germany?",
     correct: "Berlin"
   }
 ];

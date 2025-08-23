@@ -1,17 +1,23 @@
 #root {
   max-width: 100%;
+  max-height: 100vh;
   margin: 0;
-  padding: 0; 
-} 
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
 
-.App {
-  font-family: 'Poppins', sans-serif;
+.App {  
+  font-family: "Poppins", sans-serif;
   background: linear-gradient(120deg, #f3e5ff, #e0b3ff);
+  min-width: 300px;
+  max-width: 425px;
+  width: 100%;
   min-height: 100vh;
   padding: 20px;
   color: #222;
   transition: all 0.3s ease-in-out;
-} 
+}
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -20,20 +26,21 @@
   border-radius: 12px;
   background: linear-gradient(90deg, #b300ff, #ff66ff);
   color: #fff;
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   font-weight: 600;
   margin-bottom: 20px;
 }
 
 /* Buttons */
-.primary-btn, .secondary-btn {
+.primary-btn,
+.secondary-btn {
   padding: 12px 22px;
   border-radius: 50px;
   border: none;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 .primary-btn {
   background: linear-gradient(90deg, #b300ff, #ff66ff);
@@ -41,7 +48,7 @@
 }
 .primary-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .secondary-btn {
@@ -57,14 +64,14 @@
 
 /* Question */
 .question-box {
-  background: rgba(255,255,255,0.85);
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 15px;
   padding: 25px 30px;
   margin-bottom: 20px;
-  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
   text-align: center;
   transition: transform 0.3s ease;
-} 
+}
 .question-text {
   font-size: 1.2rem;
   font-weight: 600;
@@ -99,12 +106,14 @@
   transition: all 0.3s ease;
   border: 1px solid #dedede;
 }
-.true-btn ,.false-btn {
+.true-btn,
+.false-btn {
   background: #fff;
   color: #222;
 }
-.true-btn.active, .false-btn.active {
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+.true-btn.active,
+.false-btn.active {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
   background: #b300ff;
   color: #fff;
@@ -131,8 +140,12 @@ span {
   animation: pulse 1s infinite alternate;
 }
 @keyframes pulse {
-  0% { color: #ffffff; }
-  100% { color: #ffacff; }
+  0% {
+    color: #ffffff;
+  }
+  100% {
+    color: #ffacff;
+  }
 }
 
 /* Error */
@@ -143,21 +156,32 @@ span {
   animation: shake 0.3s;
 }
 @keyframes shake {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  50% { transform: translateX(5px); }
-  75% { transform: translateX(-5px); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 /* Results, Leaderboard */
-.results, .leaderboard {
-  background: rgba(255,255,255,0.9);
+.results,
+.leaderboard {
+  background: rgba(255, 255, 255, 0.9);
   border-radius: 15px;
   padding: 30px;
   max-width: 400px;
   margin: 0 auto;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
   animation: fadeIn 0.5s ease;
 }
@@ -182,15 +206,22 @@ span {
   font-weight: 600;
   transition: all 0.3s ease;
 }
+
 .leaderboard li.highlight {
   background: linear-gradient(90deg, #b300ff, #ff66ff);
   color: #fff;
-  transform: scale(1.05);
+  /* transform: scale(1.05); */
 }
- 
+
 @keyframes fadeIn {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Nav Buttons */
@@ -211,9 +242,9 @@ span {
   text-align: center;
   margin-top: 50px;
   padding: 20px;
-  background: rgba(255,255,255,0.85);
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.5s ease;
 }
 
@@ -238,15 +269,15 @@ span {
   border: none;
   cursor: pointer;
   font-weight: 600;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
 }
 
 .start-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
- 
+
 .toast {
   position: fixed;
   bottom: 20px;
@@ -257,15 +288,65 @@ span {
   padding: 12px 25px;
   border-radius: 50px;
   font-weight: 600;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   animation: fadeInOut 2s forwards;
   z-index: 1000;
 }
 
 @keyframes fadeInOut {
-  0% { opacity: 0; transform: translate(-50%, 20px); }
-  10% { opacity: 1; transform: translate(-50%, 0); }
-  90% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, 20px); }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
 }
- 
+
+
+.start-screen {
+  text-align: center;
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.quiz-title { 
+  font-weight: 800;
+  background: linear-gradient(90deg, #b300ff, #ff66ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quiz-tagline {
+  font-size: 1.2rem;
+  margin: 10px 0 25px;
+  color: #555;
+}
+
+.quiz-info {
+  margin: 0px;
+  font-size: 1rem; 
+  color: #444;
+}
+
+.start-btn {
+  width: 220px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+}

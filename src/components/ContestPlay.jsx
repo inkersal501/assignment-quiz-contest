@@ -11,13 +11,16 @@ export default function ContestPlay({ onFinish }) {
 
     const handleNext = () => {
         if (!answers[current] || answers[current] === "") {
-            if(questions[current]["type"] === "mcq" || questions[current]["type"] === "boolean")
+            const qType = questions[current]["type"];
+
+            if(qType === "mcq" || qType === "boolean")
                 setError("Please select an option."); 
-            else if(questions[current]["type"] === "short")
+            else if(qType === "short")
                 setError("Please provide your answer.");
             return;
         }
         setError("");
+        
         if(current === questions.length - 1){
             handleSubmit();
         }else{

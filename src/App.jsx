@@ -1,10 +1,12 @@
 import { useState } from "react";
+
 import Navbar from "./components/Navbar";
+import Start from "./components/Start";
 import ContestPlay from "./components/ContestPlay";
 import Results from "./components/Results";
 import Leaderboard from "./components/Leaderboard";
 import questions from "./data/questions";
-import Start from "./components/Start";
+
 import "./App.css";
 
 function App() {
@@ -13,6 +15,7 @@ function App() {
 
   return (
     <div className="App">
+
       <Navbar 
         time={screen === "start" ? "Time: 180secs" : null}        
         timer={screen === "play" ? (
@@ -22,18 +25,14 @@ function App() {
         restart={()=>setScreen("start")}
       />
 
-      {screen === "start" && (
-        <Start onStart={() => setScreen("play")} />
-      )}
-      {screen === "play" && (
-        <ContestPlay onFinish={(s) => { setScore(s); setScreen("results"); }} />
-      )}
-      {screen === "results" && (
-        <Results score={score} total={questions.length} onViewLeaderboard={() => setScreen("leaderboard")} />
-      )}
-      {screen === "leaderboard" && (
-        <Leaderboard myScore={score} />
-      )}
+      {screen === "start" && <Start onStart={() => setScreen("play")} />}
+
+      {screen === "play" && <ContestPlay onFinish={(s) => { setScore(s); setScreen("results"); }} />}
+
+      {screen === "results" && <Results score={score} total={questions.length} onViewLeaderboard={() => setScreen("leaderboard")} />}
+      
+      {screen === "leaderboard" && <Leaderboard myScore={score} />}
+      
     </div>
   );
 }

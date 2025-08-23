@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 export default function Results({ score, total, onViewLeaderboard }) {
+  
   const [toast, setToast] = useState("");
 
   const handleShare = async () => {

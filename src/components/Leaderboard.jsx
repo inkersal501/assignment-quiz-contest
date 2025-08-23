@@ -1,4 +1,5 @@
 export default function Leaderboard({ myScore }) {
+    
     const leaderboard = [
         { name: "Alice", score: 3 },
         { name: "Bob", score: 2 },

@@ -8,8 +8,8 @@ export default function Timer({ seconds, onTimeout }) {
         if (time <= 0) {
             onTimeout();
             return;
-        }
-        const interval = setInterval(() => setTime((t) => t - 1), 1000);
+        }        
+        const interval = setInterval(() => setTime((s) => s - 1), 1000);
         return () => clearInterval(interval);
 
         //eslint-disable-next-line
