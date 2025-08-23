@@ -10,12 +10,25 @@ export default function ContestPlay({ onFinish }) {
     const [error, setError] = useState("");
 
     const handleNext = () => {
-        if (!answers[current]) {
-            setError("Please provide your answer.");
+        if (!answers[current] || answers[current] === "") {
+            if(questions[current]["type"] === "mcq" || questions[current]["type"] === "boolean")
+                setError("Please select an option."); 
+            else if(questions[current]["type"] === "short")
+                setError("Please provide your answer.");
             return;
         }
         setError("");
-        setCurrent(current + 1);
+        if(current === questions.length - 1){
+            handleSubmit();
+        }else{
+            setCurrent(current + 1);  
+        }      
+    };
+    
+    const handlePrev = () => {
+        if(error !=="" )
+            setError("");
+        setCurrent(current - 1);
     };
 
     const handleSubmit = () => {
@@ -29,11 +42,7 @@ export default function ContestPlay({ onFinish }) {
     };
 
     return (
-        <div className="play-container">
-            <div className="top-bar">
-                <h3>Capitals Quiz</h3>
-                <Timer seconds={180} onTimeout={handleSubmit} />
-            </div>
+        <div className="play-container">              
             <Question
                 data={questions[current]}
                 value={answers[current]}
@@ -41,10 +50,11 @@ export default function ContestPlay({ onFinish }) {
             />
             {error && <p className="error">{error}</p>}
             <div className="nav-buttons">
-                {current > 0 && <button onClick={() => setCurrent(current - 1)} className="prev-btn">Previous</button>}
-                {current < questions.length - 1 && <button onClick={handleNext} className="action-btn">Next</button>}
-                {current === questions.length - 1 && <button onClick={handleSubmit} className="action-btn">Submit</button>}
+                {current > 0 && <button onClick={handlePrev} className="secondary-btn">Previous</button>}
+                {current < questions.length - 1 && <button onClick={handleNext} className="primary-btn">Next</button>}
+                {current === questions.length - 1 && <button onClick={handleNext} className="primary-btn">Submit</button>}
             </div>
         </div>
     );
 }
+ContestPlay.Timer = Timer;

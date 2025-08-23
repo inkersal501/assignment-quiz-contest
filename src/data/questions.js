@@ -18,6 +18,19 @@ const questions = [
     type: "short",
     text: "Enter the capital of India:",
     correct: "New Delhi"
+  },
+  {
+    id: 4,
+    type: "mcq",
+    text: "Which of these is the capital of Australia?",
+    options: ["Sydney", "Melbourne", "Canberra", "Brisbane"],
+    correct: "Canberra"
+  },
+  {
+    id: 5,
+    type: "short",
+    text: "Enter the capital of Germany:",
+    correct: "Berlin"
   }
 ];
 

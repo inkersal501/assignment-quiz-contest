@@ -1,39 +1,79 @@
-export default function Results({ score, total, onViewLeaderboard }) {
-    
-    const handleShare = async () => {
-        const shareData = {
-            title: "Contest Results",
-            text: `I just scored ${score}/${total} in the Capitals Quiz! Can you beat me?`,
-            url: window.location.href, 
-        };
+import { useState } from "react";
 
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-                // console.log("Shared successfully");
-            } catch (error) {
-                console.error("Sharing failed: ", error);
-            }
-        } else { 
-            navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-            alert("Link copied! Share it with your friends.");
-        }
+export default function Results({ score, total, onViewLeaderboard }) {
+  const [toast, setToast] = useState("");
+
+  const handleShare = async () => {
+    const shareData = {
+      title: "Capitals Quiz Results",
+      text: `I just scored ${score}/${total} in the Capitals Quiz! Can you beat me?`,
+      url: window.location.href,
     };
 
-    return (
-        <div className="results">
-            <div className="top-bar">
-                <h3>Capitals Quiz</h3> 
-            </div>
-            <h2>Results</h2>
-            <div>
-                <h1 style={{margin:"0px", fontWeight:"bold"}}>{score} / {total}</h1>
-                <p style={{margin:"0px"}}>You scored {score} out of {total}</p>
-            </div>
-            <div style={{marginTop:"40px",display:"flex", gap: "10px", justifyContent:"center",flexWrap:"wrap"}}>
-                <button onClick={onViewLeaderboard} className="action-btn uppercase">View Leaderboard</button>
-                <button onClick={handleShare} className="action-btn uppercase">Share Results</button>
-            </div>
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        setToast("Shared successfully!");
+        setTimeout(() => setToast(""), 2000);
+      } catch (err) {
+        console.error("Share failed:", err);
+        setToast("Sharing cancelled or failed");
+        setTimeout(() => setToast(""), 2000);
+      }
+    } else {
+      // Fallback for unsupported browsers
+      try {
+        await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+        setToast("Link copied to clipboard!");
+        setTimeout(() => setToast(""), 2000);
+      } catch {
+        setToast("Could not copy link. Share manually.");
+        setTimeout(() => setToast(""), 2000);
+      }
+    }
+  };
+
+  return (
+    <div className="results">
+      <h2>Results</h2>
+      <div>
+        <h1 style={{ margin: "0px", fontWeight: "bold", color: "#b300ff" }}>
+          {score} / {total}
+        </h1>
+        <p style={{ margin: "0px" }}>You scored {score} out of {total}</p>
+      </div>
+
+      <div
+        style={{
+          marginTop: "40px",
+          display: "flex",
+          gap: "10px",
+          justifyContent: "center",
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          onClick={onViewLeaderboard}
+          className="secondary-btn uppercase"
+          style={{ width: "90%" }}
+        >
+          View Leaderboard
+        </button>
+
+        <button
+          onClick={handleShare}
+          className="primary-btn uppercase"
+          style={{ width: "90%" }}
+        >
+          Share Results
+        </button>
+      </div>
+
+      {toast && (
+        <div className="toast">
+          {toast}
         </div>
-    );
+      )}
+    </div>
+  );
 }
