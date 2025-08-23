@@ -7,11 +7,11 @@
   padding: 0;
   display: flex;
   justify-content: center;
-  font-family: "Poppins";
+  font-family: "Poppins" !important;
 }
 
 .App {  
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif !important;
   background: linear-gradient(120deg, #f3e5ff, #e0b3ff);
   min-width: 300px;
   max-width: 425px;
@@ -44,6 +44,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  font-family: "Poppins" !important;
 }
 .primary-btn {
   background: linear-gradient(90deg, #b300ff, #ff66ff);
