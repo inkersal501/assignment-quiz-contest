@@ -1,12 +1,55 @@
-# React + Vite
+#  Capitals Quiz App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fun and interactive quiz app built with **React.js** where users can test their knowledge of world capitals.  
+The app features a timer, scoring system, results sharing, and a leaderboard.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+##  Features
+-  **Start Screen** – Welcoming interface with quiz rules.
+-  **Timer** – 180 seconds countdown during the quiz.
+-  **Quiz Play** – Multiple-choice questions about capitals.
+-  **Results Screen** – View your score instantly after finishing.
+-  **Share Results** – Share your score with friends (via Web Share API or clipboard copy).
+-  **Leaderboard** – Compare your score with others.
+-  **Restart Option** – Start a new game anytime.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+##  Tech Stack
+- **React.js** (Frontend framework)
+- **CSS (vanila css)** for styling
+- **JavaScript (ES6+)**
+
+---
+
+##  Installation & Setup
+
+1. Clone this repository:
+   ```bash
+    git clone https://github.com/inkersal501/assignment-quiz-contest.git
+    cd assignment-quiz-contest
+
+2. Install dependencies:
+    ```bash
+    npm install
+
+3. Start the development server:
+   ```bash
+   npm run dev
+
+The app will be available at http://localhost:5173
+
+---
+
+## Mobile Support
+
+Optimized for mobile and desktop.
+
+Uses Web Share API (works on mobile browsers like Chrome & Safari).
+If not supported, results are copied to clipboard for easy sharing.
+
+---
+
+## Author
+Developed by Inkersal Mahendran
